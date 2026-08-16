@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>FitDash</title>
+		<link rel="stylesheet" href="Style.css" />
+		<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+	</head>
+	<body>
+		<div class="shell">
+			<aside class="sidebar">
+				<div>
+					<div class="brand">FitDash</div>
+					<div class="brand-credit">Made by Kon Khmer KH</div>
+				</div>
+				<nav class="nav">
+					<button data-view="home" class="nav-btn">Home</button>
+					<button data-view="plans" class="nav-btn">Workout Plans</button>
+					<button data-view="tracker" class="nav-btn">Tracker</button>
+					<button data-view="progress" class="nav-btn">Progress</button>
+					<button data-view="library" class="nav-btn">Exercise Library</button>
+					<button data-view="profile" class="nav-btn">Profile</button>
+					<button data-view="streaks" class="nav-btn">Streaks</button>
+				</nav>
+				<div class="sidebar-footer">Made by Kon Khmer 🇰🇭</div>
+				<div class="sidebar-telegram">Telegram</div>
+			</aside>
+
+			<main class="main">
+				<header class="topbar">
+					<div class="search-wrap">
+						<input id="global-search" placeholder="Search exercises, plans..." />
+					</div>
+					<div class="top-actions">
+						<div class="quote" id="daily-quote">"Consistency builds results."</div>
+						<button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">☀️</button>
+					</div>
+				</header>
+
+				<section id="view-home" class="view active">
+					<div class="hero-intro">
+						<h1>Welcome to Your Fitness Journey 💪</h1>
+						<p class="hero-subtitle">A platform created by <strong>Kon Khmer 🇰🇭</strong> with the goal of helping everyone become stronger, healthier and more confident.</p>
+						
+						<p>Whether you are a <strong>beginner or an experienced athlete</strong> this website provides workout routines for both <strong>men and women</strong> including <strong>muscle building, strength training, cardio, HIIT, full-body workouts and home workouts</strong>.</p>
+						
+						<p class="mission">Our mission is simple: <strong>make fitness more accessible and more motivating, for everyone.</strong></p>
+						
+						<div class="features-grid">
+							<div class="feature">
+								<div class="feature-icon">🔥</div>
+								<div class="feature-text">Build muscle</div>
+							</div>
+							<div class="feature">
+								<div class="feature-icon">🏋️</div>
+								<div class="feature-text">Get stronger</div>
+							</div>
+							<div class="feature">
+								<div class="feature-icon">🫀</div>
+								<div class="feature-text">Improve your cardio</div>
+							</div>
+							<div class="feature">
+								<div class="feature-icon">💪</div>
+								<div class="feature-text">Track your progress</div>
+							</div>
+							<div class="feature">
+								<div class="feature-icon">🎯</div>
+								<div class="feature-text">Reach your goals</div>
+							</div>
+						</div>
+
+						<p class="hero-credit">This website was proudly created by <strong>Kon Khmer 🇰🇭</strong> bringing together fitness resources and workout guides in one place.</p>
+						<p class="hero-tagline"><strong>Start your journey today. Stay consistent. Stay strong. 🇰🇭💪</strong></p>
+					</div>
+
+					<div class="grid">
+						<div class="card welcome">
+							<h2>Welcome back</h2>
+							<p id="welcome-name">Ready to crush today's session?</p>
+							<div class="goal">Current goal: <span id="current-goal">Build muscle</span></div>
+							<button id="start-workout" class="primary">Start Today's Workout</button>
+						</div>
+
+						<div class="card stats">
+							<h3>Quick Progress</h3>
+							<div class="stat-grid">
+								<div>
+									<div class="stat-num" id="stat-weight">-- kg</div>
+									<div class="stat-label">Weight</div>
+								</div>
+								<div>
+									<div class="stat-num" id="stat-pr">-- kg</div>
+									<div class="stat-label">Best Lift</div>
+								</div>
+								<div>
+									<div class="stat-num" id="stat-streak">0</div>
+									<div class="stat-label">Streak</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="card timer-card">
+							<h3>Workout Timer</h3>
+							<div id="timer-label">Workout timer</div>
+							<div id="timer-display">03:00</div>
+							<div class="timer-actions">
+								<button id="timer-start" class="primary">Start Workout</button>
+								<button id="timer-rest" class="secondary">Start Rest</button>
+							</div>
+						</div>
+
+						<div class="card todays-workout">
+							<h3>Today's Workout</h3>
+							<div id="todays-workout-list"></div>
+						</div>
+					</div>
+				</section>
+
+				<section id="view-plans" class="view">
+					<div class="page-header"><h2>Workout Plans</h2></div>
+					<div id="plans-filter-bar" class="filter-row"></div>
+					<div class="card">
+						<h3>Weekly Combined Schedule</h3>
+						<div id="weekly-schedule" class="weekly-schedule"></div>
+					</div>
+					<div id="plans-list" class="plans-list"></div>
+				</section>
+
+				<section id="view-tracker" class="view">
+					<div class="page-header"><h2>Workout Tracker</h2></div>
+					<form id="entry-form" class="card form-card">
+						<div class="form-row"><input id="entry-exercise" placeholder="Exercise" required /></div>
+						<div class="form-row">
+							<input id="entry-weight" placeholder="Weight (kg)" type="number" />
+							<input id="entry-sets" placeholder="Sets" type="number" />
+							<input id="entry-reps" placeholder="Reps" type="number" />
+						</div>
+						<div class="form-row"><input id="entry-notes" placeholder="Notes (optional)" /></div>
+						<div class="form-row"><button class="primary">Add Entry</button></div>
+					</form>
+
+					<div id="tracker-list" class="tracker-list"></div>
+				</section>
+
+				<section id="view-progress" class="view">
+					<div class="page-header"><h2>Your Progress</h2></div>
+					<div class="grid">
+						<div class="card stat-highlight">
+							<div class="stat-item">
+								<div class="stat-label">Total Workouts</div>
+								<div class="stat-value" id="stat-total-workouts">0</div>
+							</div>
+						</div>
+						<div class="card stat-highlight">
+							<div class="stat-item">
+								<div class="stat-label">This Month</div>
+								<div class="stat-value" id="stat-month-workouts">0</div>
+							</div>
+						</div>
+						<div class="card stat-highlight">
+							<div class="stat-item">
+								<div class="stat-label">Current Streak</div>
+								<div class="stat-value" id="progress-streak">0</div>
+								<div class="stat-sub">days active</div>
+							</div>
+						</div>
+						<div class="card stat-highlight">
+							<div class="stat-item">
+								<div class="stat-label">Est. Calories</div>
+								<div class="stat-value" id="stat-calories">0</div>
+								<div class="stat-sub">burned</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="grid chart-grid">
+						<div class="card chart-card">
+							<h3>Weekly Activity</h3>
+							<canvas id="chart-frequency"></canvas>
+						</div>
+						<div class="card chart-card">
+							<h3>Workout by Type</h3>
+							<canvas id="chart-type"></canvas>
+						</div>
+					</div>
+
+					<div class="grid">
+						<div class="card full-card">
+							<h3>Achievements</h3>
+							<div id="achievements-list" class="achievements-grid"></div>
+						</div>
+						<div class="card full-card">
+							<h3>Workout History</h3>
+							<div id="progress-history" class="progress-history"></div>
+						</div>
+					</div>
+				</section>
+
+				<section id="view-streaks" class="view">
+					<div class="page-header"><h2>Streaks</h2></div>
+					<div class="grid streak-summary">
+						<div class="card stat-highlight"><div class="stat-item"><div class="stat-label">Current Streak</div><div class="stat-value" id="streak-current">0</div><div class="stat-sub">days in a row</div></div></div>
+						<div class="card stat-highlight"><div class="stat-item"><div class="stat-label">Longest Streak</div><div class="stat-value" id="streak-longest">0</div><div class="stat-sub">personal best</div></div></div>
+						<div class="card streak-goal"><h3 id="streak-goal-title">Start your streak</h3><p id="streak-goal-copy" class="muted">Log a workout today to begin.</p><div class="streak-progress"><span id="streak-progress-bar"></span></div></div>
+					</div>
+					<div class="card"><h3 id="streak-calendar-title">This Month</h3><div class="streak-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div id="streak-week" class="streak-month"></div></div>
+				</section>
+
+				<section id="view-library" class="view">
+					<div class="page-header"><h2>Exercise Library</h2></div>
+					<div class="card search-bar"><input id="lib-search" placeholder="Search exercises" /></div>
+					<div id="library-list" class="library-list"></div>
+				</section>
+
+				<section id="view-profile" class="view">
+					<div class="page-header"><h2>Profile</h2></div>
+					<form id="profile-form" class="card form-card">
+						<div class="form-row"><input id="profile-name" placeholder="Name" /></div>
+						<div class="form-row">
+							<input id="profile-goal" placeholder="Fitness goal" />
+							<input id="profile-height" placeholder="Height (cm)" type="number" />
+							<input id="profile-weight" placeholder="Weight (kg)" type="number" />
+						</div>
+						<div class="form-row">
+							<select id="profile-experience">
+								<option value="beginner">Beginner</option>
+								<option value="intermediate">Intermediate</option>
+								<option value="advanced">Advanced</option>
+							</select>
+							<input id="profile-target" placeholder="Weekly workouts target" type="number" />
+						</div>
+						<div class="form-row"><button class="primary">Save Profile</button></div>
+					</form>
+				</section>
+
+				<section id="exercise-detail-panel" class="detail-panel hidden"></section>
+				<footer class="site-footer">© <span id="year"></span> FitDash</footer>
+			</main>
+		</div>
+
+		<script src="Script.js" defer></script>
+	</body>
+</html>
