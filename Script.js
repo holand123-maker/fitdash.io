@@ -1,6 +1,6 @@
 
-const STORAGE_KEY = 'fitdash_workout_prompts_v1';
-const LANG_KEY = 'fitdash_language';
+const STORAGE_KEY = 'cambofitness_workout_prompts_v1';
+const LANG_KEY = 'cambofitness_language';
 const QS = (selector) => document.querySelector(selector);
 
 const translations = {
